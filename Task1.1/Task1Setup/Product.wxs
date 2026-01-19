@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+	<Product Id="*" Name="Task1Setup" Language="1033" Version="1.0.0.0" Manufacturer="Trinh Khoi Nguyen" UpgradeCode="48642fa9-6cf8-45d1-b853-97786ef7554d">
+		<Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+		<MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+		<MediaTemplate EmbedCab="yes" />
+
+		<Feature Id="ProductFeature" Title="Task1Setup" Level="1">
+			<ComponentGroupRef Id="ProductComponents" />
+		</Feature>
+	</Product>
+
+	<Fragment>
+		<Directory Id="TARGETDIR" Name="SourceDir">
+			<Directory Id="ProgramFilesFolder">
+				<Directory Id="Task_1_Installer" Name="Task1Setup" />
+			</Directory>
+		</Directory>
+	</Fragment>
+
+	<Fragment>
+		<ComponentGroup Id="ProductComponents" Directory="Task_1_Installer">
+			<Component Id="Task1_1_Component" Guid="9AE7387E-1F5F-4EC5-A0CB-23E44DAF7436">
+				<File Id="Task1_1_Exe"
+					  Name="Task1.1.exe"
+					  Source="$(var.Task1.1.TargetDir)Task1.1.exe"
+					  KeyPath="yes" />
+			</Component>
+			<Component Id="Task1_Library_Component" Guid="63F3E227-CAE8-444F-806E-9E33480154BE">
+				<File Id="Task_1_Library" Source="$(var.Task1Library.TargetDir)Task1Library.dll" KeyPath="yes" />
+			</Component>
+			<Component Id="Task1_Sub_Library_Component" Guid="7D67719E-9193-4D09-8279-80752F3BD7C7">
+				<File Id="Task_1_Sub_Library"
+					  Source="$(var.Task1SubLibrary.TargetDir)Task1SubLibrary.dll"
+					  KeyPath="yes" />
+			</Component>
+		</ComponentGroup>
+	</Fragment>
+</Wix>

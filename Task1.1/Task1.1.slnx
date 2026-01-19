@@ -1,0 +1,13 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Task1.1/Task1.1.csproj" Id="d0e6bef5-b539-4b7c-97d4-94c8ae21fdd9" />
+  <Project Path="Task1Library/Task1Library.csproj" Id="4f6189fc-4d3e-471d-8bf9-bd0ebbf8f88d" />
+  <Project Path="Task1Setup/Task1Setup.wixproj" Id="ed95cba0-39fb-4efa-8218-a869578a3401">
+    <Platform Project="x86" />
+    <Build />
+  </Project>
+  <Project Path="Task1SubLibrary/Task1SubLibrary.csproj" Id="491259d7-7031-4504-985f-cb2c8b52f07d" />
+</Solution>
